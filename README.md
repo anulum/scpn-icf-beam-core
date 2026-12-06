@@ -10,7 +10,7 @@ SCPN ICF Beam Core — README
 
 <div align="center">
   <img src="docs/assets/repo_header.png"
-       alt="SCPN ICF Beam Core — Mass Instead Of Light">
+       alt="Paired particle-track illustrations distinguish two beam-driven research families.">
 </div>
 
 # SCPN ICF Beam Core
@@ -23,6 +23,7 @@ SCPN ICF Beam Core — README
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Commercial license available](https://img.shields.io/badge/Commercial_license-available-success.svg)](mailto:protoscience@anulum.li?subject=SCPN%20ICF%20Beam%20Core%20Commercial%20License)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
 
 Governed device-family repository for particle-beam-driven inertial
 confinement fusion systems within the SCPN Reactor Systems Research Group.
@@ -105,6 +106,81 @@ artefact, and no parameter set describes or validates any real machine. Driver-s
 choices are configuration facets, not separate claims. No capability has reached any
 evidence-maturity state beyond `computational_prototype`.
 
+## Installation
+
+The package needs Python 3.12 or later. It is installed from this
+repository; it is not on PyPI yet.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "scpn-icf-beam-core @ git+https://github.com/anulum/scpn-icf-beam-core.git@v0.1.0"
+```
+
+The optional CAD back-end (B-rep geometry and STEP export) is the `cad`
+extra; it also needs the host's OpenGL utility library (`libglu1-mesa` on
+Debian and Ubuntu):
+
+```bash
+python -m pip install "scpn-icf-beam-core[cad] @ git+https://github.com/anulum/scpn-icf-beam-core.git@v0.1.0"
+```
+
+For an environment whose every download is checked against a hash, install
+from a checkout of the release tag. The build back-end comes from its own
+hash-locked set first, and both packages are then built without build
+isolation, so pip fetches nothing unhashed:
+
+```bash
+git clone --branch v0.1.0 https://github.com/anulum/scpn-icf-beam-core.git
+cd scpn-icf-beam-core
+python -m pip install --require-hashes -r requirements-build.txt
+python -m pip install --no-build-isolation --require-hashes -r requirements-kernels.txt
+python -m pip install --no-build-isolation --no-deps .
+```
+
+## Quick start
+
+Validate a synthetic heavy-ion driven configuration and evaluate two level-0
+closed forms: the energy that burning 30 % of 2 mg of deuterium–tritium
+releases, and the target gain it gives against the configured 5.375 MJ
+driver. The parameter set describes no real machine; the registry pin is the
+one this repository binds to.
+
+```python
+from scpn_icf_beam_core import configuration_from_record
+from scpn_icf_beam_core.physics import fusion_yield_mj, target_gain
+
+record = {
+    "identifier": "ion_beam_icf",
+    "driver": {
+        "beam_energy_mj": 5.375,
+        "particle_energy_gev": 4.0,
+        "pulse_duration_ns": 10.0,
+        "species": "ion",
+    },
+    "target": {"pellet_radius_um": 2340.0},
+    "registry": {
+        "version": "1.0.0",
+        "digest_sha256": "786d9542ce76c56dd7748fa948b17efed6c073525e527ce90e6d5e29a2d00090",
+    },
+}
+configuration = configuration_from_record(record)
+released = fusion_yield_mj(fuel_mass_mg=2.0, burnup_fraction=0.3)
+print(configuration.digest_sha256())
+print(f"{released:.0f} MJ, gain {target_gain(released, 5.375):.1f}")
+```
+
+It prints the configuration digest, the released energy and the target
+gain:
+
+```text
+adfc2b2b59f68a214783bb2fd462de1b9231192bf65c868f19a2cfa9f43eed83
+202 MJ, gain 37.7
+```
+
+`tests/test_readme_quick_start.py` runs this example and compares its output
+with the text above.
+
 ## Architecture
 
 The five-surface boundary and the position of this repository in the SCPN
@@ -142,8 +218,24 @@ REUSE 3.x (`REUSE.toml`).
 
 ## Citation
 
-Citation metadata is provided in [`CITATION.cff`](CITATION.cff). No release,
-version, or DOI exists yet; cite the repository state you inspected.
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Version 0.1.0
+is the first release; its archive DOI is added here once Zenodo has issued it.
+
+<p align="center">
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/protoscience_logo.png" height="44" alt="PROTOSCIENCE">
+  </a>
+  <br><br>
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/anulum_logo.png" height="70" alt="ANULUM">
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/fortis_studio_logo.jpg" height="70" alt="Fortis Studio">
+  </a>
+  <br>
+  <em>Developed by <a href="https://www.anulum.li">ANULUM</a> / Fortis Studio under PROTOSCIENCE</em>
+</p>
 
 ## Text and data mining reservation
 

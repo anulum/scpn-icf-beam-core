@@ -6,22 +6,22 @@
 # Contact: www.anulum.li | protoscience@anulum.li
 # SCPN ICF Beam Core — repository header artwork generator
 
-"""Generate the three README header images (1280x640) for this repository.
+"""Generate the two alternative header images (1280x640) for this repository.
 
-Every image is original generated artwork derived from this repository's
-own domain surface — the two-sided accelerator drive on a target, the
-ion-versus-electron species invariant, and the heavy-ion per-particle
-energy window the configuration model checks. The right-hand text panel
-states only facts backed by the repository itself.
+Both images are original generated artwork derived from this repository's
+own domain surface — the ion-versus-electron species invariant and the
+heavy-ion per-particle energy window the configuration model checks. The
+right-hand text panel states only facts backed by the repository itself.
 
 Outputs (written next to this script):
 
-- ``repo_header.png`` — the two-sided accelerator drive with focusing
-  lattices and converging ion bunches (used by ``README.md``).
 - ``repo_header_species_split.png`` — the ion class beside the pulsed
   electron class.
 - ``repo_header_energy_window.png`` — the declared heavy-ion driver
   window with flagged outliers.
+
+The README header image ``repo_header.png`` is supplied artwork, described
+by ``repo_header.xmp``; this script does not write it.
 
 Generation-time tooling only: requires ``numpy`` and ``matplotlib``,
 which are deliberately not part of the pinned development lock. Run as
@@ -251,72 +251,6 @@ def _beamline(
             "mutation_scale": 11,
         },
     )
-
-
-def generate_accelerator_drive() -> None:
-    """Generate ``repo_header.png``: the two-sided accelerator drive."""
-    plt = _pyplot()
-    fig = plt.figure(figsize=(WIDTH_IN, HEIGHT_IN), dpi=DPI, facecolor=BG)
-    ax = _art_axes(fig)
-    ax.set_xlim(0, 10)
-    ax.set_ylim(-2.6, 2.6)
-
-    _target_glow(ax, 5.0, 0.0, 0.4, 1.1)
-    theta = np.linspace(0.0, 2.0 * np.pi, 200)
-    ax.plot(
-        5.0 + 0.4 * np.cos(theta),
-        0.4 * np.sin(theta),
-        color=CYAN,
-        lw=1.9,
-        alpha=0.95,
-    )
-
-    _beamline(ax, 0.7, 4.45, 0.0, plt, direction=1, magnets=4)
-    _beamline(ax, 9.3, 5.55, 0.0, plt, direction=-1, magnets=4)
-    ax.text(
-        2.4,
-        0.72,
-        "focusing lattice",
-        color="#667799",
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.9,
-    )
-    ax.text(
-        2.4,
-        -0.75,
-        "heavy-ion bunch",
-        color=GREEN,
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.95,
-    )
-
-    ax.annotate(
-        "volumetric energy deposition",
-        xy=(5.28, 0.3),
-        xytext=(7.3, 1.8),
-        color="white",
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-        alpha=0.9,
-        arrowprops={"arrowstyle": "->", "color": "white", "lw": 0.9, "alpha": 0.6},
-    )
-
-    ax.text(
-        5.0,
-        -2.35,
-        "particle momentum, not light · two-sided accelerator drive",
-        color="#445566",
-        fontsize=8,
-        fontfamily="monospace",
-        ha="center",
-    )
-    _text_panel(fig, "Mass Instead Of Light")
-    _save(fig, plt, "repo_header.png")
 
 
 def generate_species_split() -> None:
@@ -576,6 +510,5 @@ def generate_energy_window() -> None:
 
 
 if __name__ == "__main__":
-    generate_accelerator_drive()
     generate_species_split()
     generate_energy_window()
