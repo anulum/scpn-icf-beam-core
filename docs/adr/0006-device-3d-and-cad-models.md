@@ -100,7 +100,7 @@ different routes, and each says which.
 simple ceiling.** Scanning every count from 30 to 75:
 
 | ring counts | behaviour |
-|---|---|
+| --- | --- |
 | 30 to 41 | every count exact, to floating-point noise |
 | 42 to 65 | mixed: every even count refuses, every odd count is exact |
 | 66 and above | every count refuses |

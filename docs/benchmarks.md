@@ -17,7 +17,7 @@ IEEE-754 binary64 on the Python floor (lengths in mm, densities in g/cm³,
 masses in mg, energies in MJ):
 
 | Module | Kernels | Operations |
-|---|---|---|
+| --- | --- | --- |
 | `physics/beam.py` | beam counts, elliptical spot area and effective radius `sqrt(a b)`, energy per beam, spot fluence, range-energy exponent | integer arithmetic, `* /`, `sqrt`, **`log`** |
 | `physics/capsule.py` | D-T specific energy from CODATA 2022 masses, sphere and shell masses `4/3 pi rho r^3`, yield and burn-up, areal density | `* / -`, `pi`, **`pow`** (cube) |
 | `physics/coupling.py` | sphere area, capsule and target gain, absorbed energy, implied conversion efficiency, enclosure area and equivalent radius | `* /`, `pi`, `sqrt`, **`pow`** (square) |
@@ -52,14 +52,14 @@ performance measurement. Parameters: 20000 closed-form points and
 ### `closed_forms` (two capsule masses, spot radius, energy per beam, gain and enclosure radius per point)
 
 | Backend | P50 µs/point | P95 µs/point | P99 µs/point | mean µs/point | throughput points/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 2.297 | 2.859 | 3.608 | 2.269 | 435394 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 
 ### `level0_record` (composed record with canonical bytes per point)
 
 | Backend | P50 µs/record | P95 µs/record | P99 µs/record | mean µs/record | throughput records/s | status |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | `python_floor` (public API) | 60.406 | 86.744 | 98.016 | 63.641 | 16555 | measured |
 | `rust_native` | — | — | — | — | — | unavailable: no native crate |
 

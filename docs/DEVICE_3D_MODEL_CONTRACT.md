@@ -35,7 +35,7 @@ obtain it elsewhere and must not infer it from anything here.
 ## The two tiers
 
 | Tier | Schema | Built by |
-|---|---|---|
+| --- | --- | --- |
 | G1, tessellated | `scpn.beam-icf-3d-model.v1` | `build_device_model` |
 | G2, B-rep | `scpn.beam-icf-cad-model.v1` | `build_device_cad` |
 
@@ -45,7 +45,7 @@ Both schemas are at version `1.0.0`. Tier G2 requires the optional
 ## Units and frame
 
 | | |
-|---|---|
+| --- | --- |
 | length | metre |
 | handedness | right |
 | axis | `z` along the illumination axis |
@@ -59,12 +59,12 @@ millimetres to metres once, in `capsule_radii_m`, and nowhere else.
 ## The bodies
 
 | Identifier | Bodies, in order |
-|---|---|
+| --- | --- |
 | `ion_beam_icf` | `ablator_shell`, `fuel_ice_shell`, `fuel_vapour_core` |
 | `pulsed_electron_beam_icf` | the same three |
 
 | Body | Role | Material token | Shape |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `ablator_shell` | `ablator` | `beryllium_ablator` | spherical shell |
 | `fuel_ice_shell` | `fuel` | `solid_fuel_ice` | spherical shell |
 | `fuel_vapour_core` | `fuel` | `fuel_vapour` | sphere |
@@ -79,7 +79,7 @@ should say so rather than leave it to be inferred.
 ## Where each dimension comes from
 
 | Dimension | Home |
-|---|---|
+| --- | --- |
 | pellet outer radius | `TargetDeclaration.pellet_radius_um` |
 | fuel layer outer radius | `CapsuleDeclaration.fuel_outer_radius_mm` |
 | fuel cavity radius | `CapsuleDeclaration.fuel_inner_radius_mm` |

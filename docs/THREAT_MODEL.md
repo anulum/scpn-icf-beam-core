@@ -23,7 +23,7 @@ implementation, solver seam, federation, release) is added.
 ## Assets
 
 | Asset | Why it matters |
-|---|---|
+| --- | --- |
 | `reactor-domain.json` | source of project identity; downstream projects bind to it; carries the exact pin of the shared kernel library (`kernel_library`) |
 | Pinned kernel library (`scpn-reactor-kernels` at one commit object) | every geometry primitive, mesh and CAD body comes from it; a substituted or drifted library would change the model bytes silently |
 | Pinned CAD back-end (OpenCASCADE through the library's `cad` extra) | the B-rep solids and the STEP bytes come from third-party C++; a version drift changes the export bytes silently unless detected |
@@ -56,7 +56,7 @@ implementation, solver seam, federation, release) is added.
 ## Misuse paths and mitigations
 
 | Misuse path | Mitigation |
-|---|---|
+| --- | --- |
 | Editing the descriptor or inventory to imply implemented capability | both files are generated; `--check` drift gates in pre-commit, preflight, and CI fail on any manual edit |
 | Adding a capability or claim without evidence | validator requires every capability to carry an allowed maturity and a committed evidence pointer, and keeps the claims inventory empty until a claims contract exists |
 | Malformed or ambiguous document fed to a public parser | strict UTF-8 JSON; NaN and infinity literals, duplicate members, non-canonical bytes and nesting deeper than the decoder can follow are rejected by all three parsers with the package error; every field is validated before an object exists; property and fuzz tests (`tests/test_parser_properties.py`) check that no other exception escapes |
