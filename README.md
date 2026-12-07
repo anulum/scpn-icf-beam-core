@@ -20,6 +20,8 @@ SCPN ICF Beam Core — README
 [![Pre-commit](https://github.com/anulum/scpn-icf-beam-core/actions/workflows/pre-commit.yml/badge.svg?branch=main)](https://github.com/anulum/scpn-icf-beam-core/actions/workflows/pre-commit.yml)
 [![Security audit](https://github.com/anulum/scpn-icf-beam-core/actions/workflows/security-audit.yml/badge.svg?branch=main)](https://github.com/anulum/scpn-icf-beam-core/actions/workflows/security-audit.yml)
 [![Docs](https://github.com/anulum/scpn-icf-beam-core/actions/workflows/docs.yml/badge.svg?branch=main)](https://github.com/anulum/scpn-icf-beam-core/actions/workflows/docs.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/anulum/scpn-icf-beam-core/badge)](https://scorecard.dev/viewer/?uri=github.com/anulum/scpn-icf-beam-core)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24910199.svg)](https://doi.org/10.5281/zenodo.24910199)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/License-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Commercial license available](https://img.shields.io/badge/Commercial_license-available-success.svg)](mailto:protoscience@anulum.li?subject=SCPN%20ICF%20Beam%20Core%20Commercial%20License)
 [![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
@@ -218,8 +220,11 @@ REUSE 3.x (`REUSE.toml`).
 
 ## Citation
 
-Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Version 0.1.0
-is the first release; its archive DOI is added here once Zenodo has issued it.
+Citation metadata is provided in [`CITATION.cff`](CITATION.cff). Every release
+is archived on Zenodo under the concept DOI
+[10.5281/zenodo.24910199](https://doi.org/10.5281/zenodo.24910199), which always
+resolves to the latest version. The source archive of version 0.1.0 has the
+version DOI [10.5281/zenodo.24910200](https://doi.org/10.5281/zenodo.24910200).
 
 <p align="center">
   <a href="https://www.anulum.li">
