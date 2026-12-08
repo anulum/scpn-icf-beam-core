@@ -26,11 +26,9 @@ SCPN-ICF-BEAM-CORE — README illustration metadata
           <rdf:li>SCPN-ICF-BEAM-CORE</rdf:li>
           <rdf:li>SCPN Reactor Systems</rdf:li>
           <rdf:li>fusion device</rdf:li>
-          <rdf:li>AI-generated scientific illustration</rdf:li>
         </rdf:Bag>
       </dc:subject>
       <dc:identifier>urn:sha256:da17018c67b17ca20536d160a5e533abd46ebd74a43f48fe8b8000599d73d85c</dc:identifier>
-      <dc:source>Original illustration urn:sha256:c7aaba137368b064a7a1ae6d6adda66353061379135af3df11333bea315be7ea. Official white emblem urn:sha256:eb41d4bdf105d2deca838c3acb482d6966015824fe8d448a7da0b5f27c5fa596.</dc:source>
       <dc:type>Illustration</dc:type>
       <dc:format>image/png</dc:format>
     </rdf:Description>
