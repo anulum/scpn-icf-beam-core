@@ -14,6 +14,9 @@ SCPN ICF Beam Core — CHANGELOG
 
 ### Added
 
+- The text and data mining reservation of the README is also in a root
+  `NOTICE` file, with its REUSE sidecar, as in the group's other
+  repositories.
 - Supply-chain and CI hardening: every workflow job starts with the pinned
   egress-hardening step; the security audit scans every requirements lock
   with osv-scanner and runs the repository's own Semgrep rules
