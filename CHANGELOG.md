@@ -32,6 +32,10 @@ SCPN ICF Beam Core — CHANGELOG
 
 ### Changed
 
+- The metadata of `docs/assets/repo_header.png` is the house set (title,
+  author, description, copyright and licence, and a comment naming the
+  collection and the repository) instead of the tool and provenance text it
+  carried; the pixel data and every other chunk are unchanged.
 - `VALIDATION.md` again shows the installed-wheel check's `--mode base|cad`
   argument exactly: the Markdown lint pass had widened it to `base | cad` while
   escaping the pipe for the table.
