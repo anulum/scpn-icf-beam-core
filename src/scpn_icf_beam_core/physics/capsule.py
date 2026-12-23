@@ -110,9 +110,11 @@ def shell_mass_mg(
 
     Parameters
     ----------
-    outer_radius_mm, inner_radius_mm
-        Shell boundaries in millimetres; both strictly positive with the
-        outer strictly greater.
+    outer_radius_mm
+        Outer shell radius in millimetres; strictly greater than the
+        inner one.
+    inner_radius_mm
+        Inner shell radius in millimetres; strictly positive.
     density_g_cm3
         Uniform density in grams per cubic centimetre; strictly
         positive.

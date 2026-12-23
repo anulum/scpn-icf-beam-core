@@ -110,8 +110,10 @@ def elliptical_spot_area_mm2(
 
     Parameters
     ----------
-    major_semi_axis_mm, minor_semi_axis_mm
-        Semi-axes in millimetres; both strictly positive.
+    major_semi_axis_mm
+        Major semi-axis in millimetres; strictly positive.
+    minor_semi_axis_mm
+        Minor semi-axis in millimetres; strictly positive.
 
     Returns
     -------
@@ -138,8 +140,10 @@ def effective_spot_radius_mm(
 
     Parameters
     ----------
-    major_semi_axis_mm, minor_semi_axis_mm
-        Semi-axes in millimetres; both strictly positive.
+    major_semi_axis_mm
+        Major semi-axis in millimetres; strictly positive.
+    minor_semi_axis_mm
+        Minor semi-axis in millimetres; strictly positive.
 
     Returns
     -------
@@ -194,8 +198,10 @@ def spot_fluence_mj_per_mm2(
     ----------
     energy_mj
         Energy arriving on the spot, in megajoules; strictly positive.
-    major_semi_axis_mm, minor_semi_axis_mm
-        Semi-axes of the spot in millimetres; both strictly positive.
+    major_semi_axis_mm
+        Major semi-axis of the spot in millimetres; strictly positive.
+    minor_semi_axis_mm
+        Minor semi-axis of the spot in millimetres; strictly positive.
 
     Returns
     -------
@@ -226,11 +232,14 @@ def range_energy_exponent(
 
     Parameters
     ----------
-    lower_energy_gev, lower_range_g_cm2
-        The first pair; both strictly positive.
-    upper_energy_gev, upper_range_g_cm2
-        The second pair; both strictly positive, with the energy
-        strictly greater than the first.
+    lower_energy_gev
+        Energy of the first pair; strictly positive.
+    lower_range_g_cm2
+        Range of the first pair; strictly positive.
+    upper_energy_gev
+        Energy of the second pair; strictly greater than the first.
+    upper_range_g_cm2
+        Range of the second pair; strictly positive.
 
     Returns
     -------

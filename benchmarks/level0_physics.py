@@ -42,35 +42,34 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Final
 
-ROOT: Final = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from scpn_icf_beam_core.configuration import (  # noqa: E402
+from scpn_icf_beam_core.configuration import (
     DeviceConfiguration,
     RegistryBinding,
 )
-from scpn_icf_beam_core.parameters import (  # noqa: E402
+from scpn_icf_beam_core.parameters import (
     BeamDriver,
     TargetDeclaration,
 )
-from scpn_icf_beam_core.physics import (  # noqa: E402
+from scpn_icf_beam_core.physics import (
     CapsuleDeclaration,
     IlluminationDeclaration,
     ShotDeclaration,
     level0_physics,
 )
-from scpn_icf_beam_core.physics.beam import (  # noqa: E402
+from scpn_icf_beam_core.physics.beam import (
     effective_spot_radius_mm,
     energy_per_beam_mj,
 )
-from scpn_icf_beam_core.physics.capsule import (  # noqa: E402
+from scpn_icf_beam_core.physics.capsule import (
     shell_mass_mg,
     sphere_mass_mg,
 )
-from scpn_icf_beam_core.physics.coupling import (  # noqa: E402
+from scpn_icf_beam_core.physics.coupling import (
     equivalent_enclosure_radius_mm,
     target_gain,
 )
+
+ROOT: Final = Path(__file__).resolve().parents[1]
 
 SCHEMA: Final = "scpn-icf-beam-core.level0-physics-benchmark.v1"
 NATIVE_STATUS: Final = (
@@ -258,7 +257,7 @@ def provenance() -> dict[str, Any]:
     if git is not None:
         with contextlib.suppress(OSError):
             # A fixed argument vector with the resolved executable; no shell.
-            commit = subprocess.run(  # noqa: S603
+            commit = subprocess.run(
                 [git, "rev-parse", "HEAD"],
                 cwd=ROOT,
                 capture_output=True,
